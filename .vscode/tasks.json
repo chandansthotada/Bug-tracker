@@ -1,0 +1,49 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Check app syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"server\\app.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check server syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"server\\server.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check model syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"server\\models\\User.js",
+				"&&",
+				"node",
+				"--check",
+				"server\\models\\Issue.js"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Check User model syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"server\\models\\User.js"
+			],
+			"isBackground": false
+		}
+	]
+}
