@@ -1,0 +1,52 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Initialize and push bug-tracker",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/s",
+				"/c",
+				"cd /d \"C:\\Users\\Chandan  s thotada\\OneDrive\\Desktop\\Bug-tracker\" && git add . && git commit -m \"chore: initial project setup\" && git branch -M main && (git remote get-url origin >nul 2>nul && git remote set-url origin https://github.com/chandansthotada/Bug-tracker.git || git remote add origin https://github.com/chandansthotada/Bug-tracker.git) && git push -u origin main"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Push bug-tracker initial setup",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Set-Location 'C:\\Users\\Chandan  s thotada\\OneDrive\\Desktop\\Bug-tracker'; git add .; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git commit -m 'chore: initial project setup'; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git branch -M main; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $remote = git remote get-url origin 2>$null; if ($LASTEXITCODE -eq 0) { git remote set-url origin https://github.com/chandansthotada/Bug-tracker.git } else { git remote add origin https://github.com/chandansthotada/Bug-tracker.git }; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git push -u origin main"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Git add initial setup",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"C:\\Users\\Chandan  s thotada\\OneDrive\\Desktop\\Bug-tracker",
+				"add",
+				"."
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Git add from workspace",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"."
+			],
+			"isBackground": false
+		}
+	]
+}
