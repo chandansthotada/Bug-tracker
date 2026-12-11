@@ -114,6 +114,17 @@ describe('Issues', () => {
       .get('/api/issues?search=login')
       .set('Authorization', `Bearer ${token}`);
     expect(found.body.length).toBe(1);
+
+    const priority = await request(app)
+      .get('/api/issues?priority=Low')
+      .set('Authorization', `Bearer ${token}`);
+    expect(priority.body).toHaveLength(0);
+
+    const stats = await request(app)
+      .get('/api/issues/stats')
+      .set('Authorization', `Bearer ${token}`);
+    expect(stats.status).toBe(200);
+    expect(stats.body).toEqual([{ _id: 'Open', count: 1 }]);
   });
 
   test('updates an issue status', async () => {
@@ -136,11 +147,27 @@ describe('Issues', () => {
     const other = await request(app)
       .post('/api/auth/register')
       .send({ name: 'Other', email: 'other@example.com', password: '123456' });
+
+    const otherIssue = await request(app)
+      .post('/api/issues')
+      .set('Authorization', `Bearer ${other.body.token}`)
+      .send({ title: 'Private issue' });
+    expect(otherIssue.status).toBe(201);
+
     const res = await request(app)
       .put(`/api/issues/${issueId}`)
       .set('Authorization', `Bearer ${other.body.token}`)
       .send({ status: 'Closed' });
     expect(res.status).toBe(403);
+
+    const privateIssue = await request(app)
+      .get(`/api/issues/${issueId}`)
+      .set('Authorization', `Bearer ${other.body.token}`);
+    expect(privateIssue.status).toBe(404);
+
+    const ownerIssues = await request(app).get('/api/issues').set('Authorization', `Bearer ${token}`);
+    expect(ownerIssues.body).toHaveLength(1);
+    expect(ownerIssues.body[0].title).toBe('Login button broken');
   });
 
   test('deletes an issue', async () => {

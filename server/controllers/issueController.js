@@ -5,8 +5,9 @@ const ensureValidId = (id) => mongoose.Types.ObjectId.isValid(id);
 
 exports.getIssues = async (req, res, next) => {
   try {
-    const query = {};
+    const query = { createdBy: req.user._id };
     if (req.query.status) query.status = req.query.status;
+    if (req.query.priority) query.priority = req.query.priority;
     if (req.query.search) {
       query.$or = [
         { title: { $regex: req.query.search, $options: 'i' } },
@@ -21,13 +22,28 @@ exports.getIssues = async (req, res, next) => {
   }
 };
 
+exports.getIssueStats = async (req, res, next) => {
+  try {
+    const stats = await Issue.aggregate([
+      { $match: { createdBy: req.user._id } },
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ]);
+    return res.json(stats);
+  } catch (err) {
+    return next(err);
+  }
+};
+
 exports.getIssue = async (req, res, next) => {
   try {
     if (!ensureValidId(req.params.id)) {
       return res.status(400).json({ message: 'Invalid issue id' });
     }
 
-    const issue = await Issue.findById(req.params.id).populate('createdBy', 'name email');
+    const issue = await Issue.findOne({
+      _id: req.params.id,
+      createdBy: req.user._id,
+    }).populate('createdBy', 'name email');
     if (!issue) return res.status(404).json({ message: 'Issue not found' });
     return res.json(issue);
   } catch (err) {

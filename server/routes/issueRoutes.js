@@ -4,6 +4,7 @@ const auth = require('../middleware/auth');
 const validate = require('../middleware/validateRequest');
 const {
   getIssues,
+  getIssueStats,
   getIssue,
   createIssue,
   updateIssue,
@@ -14,6 +15,7 @@ const router = express.Router();
 
 router.use(auth);
 
+router.get('/stats', getIssueStats);
 router.get('/', getIssues);
 router.get('/:id', getIssue);
 
