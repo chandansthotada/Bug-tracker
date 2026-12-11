@@ -1,6 +1,5 @@
 # Code0 Usage Notes
 
-No Code0 activities are recorded here yet. Complete and verify each activity with the Code0 VS Code extension, then replace this note with the real prompt/task, assistance received, independent verification, and outcome. Do not submit suggested activities as completed work.
 
 
 ## Code0 activity record
